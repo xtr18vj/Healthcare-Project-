@@ -4,14 +4,12 @@ import { useUser } from "@clerk/clerk-react";
 import { Link } from "react-router-dom";
 
 // Import your pages
-import Home from "./pages/Home/Home";
-import Add from "./pages/Add/Add";
-import List from "./pages/List/List";
-import Appointments from "./pages/Appointments/Appointments";
-import SerDashboard from "./pages/SerDashboard/SerDashboard";
-import AddSer from "./pages/AddSer/AddSer";
-import ListService from "./pages/ListService/ListService";
-import ServiceAppointments from "./pages/ServiceAppointments/ServiceAppointments";
+import DashboardPage from "./components/DashboardPage/DashboardPage";
+import AddPage from "./components/AddPage/AddPage";
+import ListPage from "./components/ListPage/ListPage";
+import AppointmentsPage from "./components/AppointmentsPage/AppointmentsPage";
+import AddService from "./components/AddService/AddService";
+import ListServicePage from "./components/ListServicePage/ListServicePage";
 import Hero from "./components/Hero/Hero";
 
 function RequireAuth({ children }) {
@@ -53,7 +51,7 @@ const App = () => {
         path="/h"
         element={
           <RequireAuth>
-            <Home />
+            <DashboardPage />
           </RequireAuth>
         }
       />
@@ -61,7 +59,7 @@ const App = () => {
         path="/add"
         element={
           <RequireAuth>
-            <Add />
+            <AddPage />
           </RequireAuth>
         }
       />
@@ -69,7 +67,7 @@ const App = () => {
         path="/list"
         element={
           <RequireAuth>
-            <List />
+            <ListPage />
           </RequireAuth>
         }
       />
@@ -77,7 +75,7 @@ const App = () => {
         path="/appointments"
         element={
           <RequireAuth>
-            <Appointments />
+            <AppointmentsPage />
           </RequireAuth>
         }
       />
@@ -85,7 +83,7 @@ const App = () => {
         path="/service-dashboard"
         element={
           <RequireAuth>
-            <SerDashboard />
+            <DashboardPage />
           </RequireAuth>
         }
       />
@@ -93,7 +91,7 @@ const App = () => {
         path="/add-service"
         element={
           <RequireAuth>
-            <AddSer />
+            <AddService />
           </RequireAuth>
         }
       />
@@ -101,7 +99,7 @@ const App = () => {
         path="/list-service"
         element={
           <RequireAuth>
-            <ListService />
+            <ListServicePage />
           </RequireAuth>
         }
       />
@@ -109,7 +107,7 @@ const App = () => {
         path="/service-appointments"
         element={
           <RequireAuth>
-            <ServiceAppointments />
+            <AppointmentsPage />
           </RequireAuth>
         }
       />

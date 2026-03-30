@@ -31,7 +31,7 @@ export default function AnimatedNavbar() {
   const navigate = useNavigate();
 
   // Clerk
-  const clerk = useClerk?.();
+  const clerk = useClerk();
   const { getToken, isLoaded: authLoaded } = useAuth();
   const { isSignedIn, user, isLoaded: userLoaded } = useUser();
 

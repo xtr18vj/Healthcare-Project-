@@ -1,7 +1,7 @@
 // assets/dummyStyles.js
 export const doctorDetailStyles = {
   // Layout styles
-  pageContainer: "min-h- font-serif bg-linear-to-br from-emerald-50 via-white to-green-50 p-4 sm:p-6",
+  pageContainer: "min-h-screen font-serif bg-linear-to-br from-emerald-50 via-white to-green-50 p-4 sm:p-6",
   maxWidthContainer: "max-w-4xl mx-auto",
   maxWidthContainerLg: "max-w-6xl mx-auto",
   maxWidthContainerXL: "max-w-9xl",
@@ -106,7 +106,7 @@ export const pageStyles = {
   doctorInfo: "mt-1 text-xs sm:text-sm text-emerald-600 truncate",
   doctorSpeciality: "font-medium text-emerald-700",
   
-  feeLabel: "text-nd lg:pt-3 lg:justify-start flex items-center font-bold text-emerald-700 text-xs sm:text-sm",
+  feeLabel: "text-sm lg:pt-3 lg:justify-start flex items-center font-bold text-emerald-700",
   feeAmount: "text-lg sm:text-xl font-semibold lg:justify-start text-emerald-800 flex items-center justify-end gap-1",
   
   slotContainer: "inline-flex items-center gap-2 text-sm text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full",
@@ -148,79 +148,79 @@ export const keyframesStyles = `
 // Add to the existing dummyStyles.js file
 export const dashboardStyles = {
   // Layout styles
-  pageContainer: "min-h-screen font-serif p-4 sm:p-6 bg-linear-to-br from-green-50 via-green-100 to-white",
+  pageContainer: "min-h-screen font-serif p-4 sm:p-6 bg-gradient-to-br from-emerald-50 via-white to-teal-50",
   maxWidthContainer: "max-w-7xl mx-auto",
-  
+
   // Header styles
-  headerContainer: "flex items-center justify-between mb-6",
-  headerTitle: "text-2xl md:text-3xl font-bold text-gray-800",
-  headerSubtitle: "text-sm text-slate-600 mt-1",
-  
+  headerContainer: "flex items-center justify-between mb-8",
+  headerTitle: "text-3xl md:text-4xl font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent",
+  headerSubtitle: "text-sm text-slate-500 mt-1",
+
   // Stats section styles
-  statsGrid: "grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-6",
-  statCard: "p-4 rounded-full bg-linear-to-br from-emerald-100 to-emerald-50 shadow-sm border border-green-100",
-  statCardContent: "flex items-center gap-3",
-  statIconContainer: "p-2 bg-white/80 rounded-full shadow-inner",
-  statLabel: "text-sm text-slate-600",
-  statValue: "text-xl font-semibold text-slate-800",
-  
+  statsGrid: "grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mb-8",
+  statCard: "p-5 rounded-2xl bg-white/80 backdrop-blur-sm shadow-lg border border-emerald-100/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
+  statCardContent: "flex items-center gap-4",
+  statIconContainer: "p-3 rounded-xl bg-gradient-to-br from-emerald-400 to-teal-400 shadow-md",
+  statLabel: "text-sm font-medium text-slate-500",
+  statValue: "text-2xl font-bold bg-gradient-to-r from-slate-800 to-slate-600 bg-clip-text text-transparent",
+
   // Search section styles
-  searchLabel: "block text-lg text-slate-600 mb-2",
+  searchLabel: "block text-lg font-medium text-slate-600 mb-3",
   searchContainer: "flex items-center gap-3 max-w-md",
   searchInputContainer: "relative flex-1",
-  searchInput: "pl-10 pr-4 py-2 rounded-full shadow-sm border border-green-200 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-green-200 w-full",
-  searchIcon: "absolute left-3 top-2.5 w-5 h-5 text-green-500",
-  clearButton: "px-3 py-2 bg-green-500 text-white rounded-full shadow hover:bg-green-600",
-  
+  searchInput: "pl-11 pr-4 py-3 rounded-2xl shadow-sm border border-emerald-200 bg-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-300 focus:border-emerald-300 w-full transition-all duration-200",
+  searchIcon: "absolute left-4 top-3.5 w-5 h-5 text-emerald-400",
+  clearButton: "px-5 py-3 bg-gradient-to-r from-emerald-500 to-teal-500 text-white rounded-xl shadow-md hover:shadow-lg hover:from-emerald-600 hover:to-teal-600 transition-all duration-200",
+
   // Doctors table styles
-  tableContainer: "bg-white rounded-2xl shadow overflow-hidden",
-  tableHeader: "px-6 py-4 border-b border-green-50 flex items-center justify-between",
-  tableTitle: "text-lg font-semibold text-slate-800",
+  tableContainer: "bg-white/80 backdrop-blur-sm rounded-3xl shadow-xl overflow-hidden border border-emerald-100/50",
+  tableHeader: "px-6 py-5 border-b border-emerald-100 flex items-center justify-between bg-gradient-to-r from-emerald-50 to-teal-50",
+  tableTitle: "text-xl font-bold text-slate-800",
   tableCount: "text-sm text-slate-500",
-  errorContainer: "px-6 py-4 border-b border-green-50 text-sm text-rose-600",
+  errorContainer: "px-6 py-4 border-b border-rose-100 text-sm text-rose-600 bg-rose-50",
   tableWrapper: "hidden md:block overflow-x-auto",
-  table: "min-w-full divide-y divide-green-50",
-  tableHead: "bg-green-50",
-  tableHeaderCell: "px-6 py-3 text-left text-xs font-medium text-slate-600 uppercase tracking-wider",
-  tableBody: "bg-white divide-y divide-green-50",
-  tableRow: "group transform transition-all duration-200 hover:shadow-lg hover:-translate-y-1",
+  table: "min-w-full divide-y divide-emerald-100",
+  tableHead: "bg-gradient-to-r from-emerald-100 to-teal-100",
+  tableHeaderCell: "px-6 py-4 text-left text-xs font-bold text-emerald-700 uppercase tracking-wider",
+  tableBody: "bg-white divide-y divide-emerald-50",
+  tableRow: "group transform transition-all duration-200 hover:bg-gradient-to-r hover:from-emerald-50 hover:to-teal-50 hover:shadow-lg",
   tableRowEven: "bg-white",
-  tableRowOdd: "bg-green-50/40",
+  tableRowOdd: "bg-emerald-50/30",
   tableCell: "px-6 py-4 whitespace-nowrap",
   tableCellFlex: "flex items-center gap-4",
-  verticalLine: "w-1 h-12 rounded-md mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-linear-to-b from-emerald-400 to-green-200",
-  doctorImage: "w-12 h-12 rounded-full object-cover border-2 border-green-100",
-  doctorName: "text-sm font-medium text-slate-800",
-  doctorId: "text-xs text-slate-500 mt-0.5",
-  doctorSpecialization: "text-sm text-slate-600",
-  feeText: "text-sm text-right text-slate-700",
-  appointmentsText: "text-sm text-center text-slate-700",
-  completedText: "text-sm text-center text-emerald-600",
-  canceledText: "text-sm text-center text-rose-500",
-  earningsText: "text-sm text-right font-semibold text-slate-800",
-  
+  verticalLine: "w-1.5 h-12 rounded-lg mr-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-gradient-to-b from-emerald-400 to-teal-300",
+  doctorImage: "w-14 h-14 rounded-xl object-cover border-2 border-emerald-200 shadow-md",
+  doctorName: "text-base font-semibold text-slate-800",
+  doctorId: "text-xs text-slate-400 mt-0.5",
+  doctorSpecialization: "text-sm text-slate-600 font-medium",
+  feeText: "text-sm font-semibold text-slate-700",
+  appointmentsText: "text-sm font-medium text-slate-600",
+  completedText: "text-sm font-bold text-emerald-600",
+  canceledText: "text-sm font-bold text-rose-500",
+  earningsText: "text-sm font-bold bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent",
+
   // Mobile view styles
   mobileDoctorContainer: "md:hidden px-4 py-4",
-  mobileDoctorGrid: "space-y-3",
-  mobileDoctorCard: "bg-white rounded-xl shadow p-3 border border-green-50",
+  mobileDoctorGrid: "space-y-4",
+  mobileDoctorCard: "bg-white/80 backdrop-blur-sm rounded-2xl shadow-lg p-4 border border-emerald-100/50 hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
   mobileDoctorHeader: "flex items-center justify-between",
-  mobileDoctorImage: "w-12 h-12 rounded-full object-cover",
-  mobileDoctorName: "text-sm font-medium text-slate-800",
+  mobileDoctorImage: "w-14 h-14 rounded-xl object-cover border-2 border-emerald-200 shadow-md",
+  mobileDoctorName: "text-base font-semibold text-slate-800",
   mobileDoctorSpecialization: "text-xs text-slate-500",
-  mobileDoctorFee: "text-sm text-slate-700 font-semibold",
-  mobileStatsGrid: "mt-3 grid grid-cols-3 gap-3 text-center",
+  mobileDoctorFee: "text-base font-bold text-emerald-600",
+  mobileStatsGrid: "mt-4 grid grid-cols-3 gap-3 text-center p-3 bg-emerald-50/50 rounded-xl",
   mobileStatLabel: "text-xs text-slate-500",
-  mobileStatValue: "text-sm font-semibold text-slate-800",
-  mobileEarningsContainer: "mt-3 flex items-center justify-between text-sm text-slate-700",
-  
+  mobileStatValue: "text-base font-bold text-slate-800",
+  mobileEarningsContainer: "mt-4 flex items-center justify-between text-sm text-slate-700 p-3 bg-gradient-to-r from-emerald-50 to-teal-50 rounded-xl font-medium",
+
   // Show more button styles
-  showMoreContainer: "px-6 py-4 border-t border-green-50 flex justify-center",
-  showMoreButton: "px-4 py-2 rounded-full bg-white border border-green-200 shadow-sm hover:bg-green-50 transition",
-  
+  showMoreContainer: "px-6 py-4 border-t border-emerald-100 flex justify-center bg-gradient-to-r from-emerald-50 to-teal-50",
+  showMoreButton: "px-6 py-2.5 rounded-xl bg-white border-2 border-emerald-200 shadow-sm hover:bg-emerald-50 hover:border-emerald-300 hover:shadow-md transition-all duration-200 font-medium text-emerald-700",
+
   // Cursor utilities
   cursorPointer: "cursor-pointer",
   cursorNotAllowed: "cursor-not-allowed",
-  
+
   // Text colors (for reuse)
   textSlate600: "text-slate-600",
   textSlate700: "text-slate-700",
@@ -487,61 +487,61 @@ export const doctorListStyles = {
   showMoreContainer: "col-span-full flex justify-center mt-4",
 };
 
-// Add to the existing dummyStyles.js file
+// Add to the existing dummyStyles.js
 export const navbarStyles = {
   // Layout styles
-  header: "relative font-serif",
-  navContainer: "mx-auto max-w-7xl lg:px-7 xl:px-2 px-4 py-5",
+  header: "relative font-serif bg-white/80 backdrop-blur-md shadow-sm sticky top-0 z-50",
+  navContainer: "mx-auto max-w-7xl lg:px-7 xl:px-2 px-4 py-4",
   flexContainer: "flex items-center justify-between",
-  
+
   // Logo section styles
-  logoContainer: "flex items-center gap-2",
-  logoImage: "w-18 h-18 rounded-full",
-  logoLink: "text-3xl xl:block lg:text-xs xl:text-xl font-bold text-green-700",
+  logoContainer: "flex items-center gap-3",
+  logoImage: "w-12 h-12 rounded-full shadow-md border-2 border-emerald-100",
+  logoLink: "text-2xl xl:block lg:text-lg xl:text-xl font-bold bg-gradient-to-r from-emerald-600 to-teal-500 bg-clip-text text-transparent",
   logoSubtext: "text-xs xl:block text-gray-500",
-  
+
   // Center navigation (desktop)
   centerNavContainer: "hidden lg:flex items-center justify-center relative",
-  glowEffect: "glow relative rounded-3xl p-1 bg-linear-to-r from-emerald-100 via-emerald-200 to-emerald-100",
+  glowEffect: "glow relative rounded-2xl p-1 bg-gradient-to-r from-emerald-400 via-emerald-300 to-teal-400",
   centerNavInner: "relative flex items-center",
-  centerNavScrollContainer: "center-inner relative whitespace-nowrap rounded-3xl bg-white/95 lg:px-2 px-4 py-2 flex items-center gap-2 shadow-lg border border-gray-100 overflow-x-auto",
-  
+  centerNavScrollContainer: "center-inner relative whitespace-nowrap rounded-xl bg-white/95 lg:px-3 px-4 py-2.5 flex items-center gap-1 shadow-lg border border-emerald-100/50 overflow-x-auto",
+
   // Center nav items
-  centerNavItemBase: "relative flex flex-col lg:text-xs lg:-mx-2 xl:text-md items-center gap-1 px-3 py-2 rounded-lg transition-all text-sm",
-  centerNavItemActive: "text-emerald-400 font-semibold",
-  centerNavItemInactive: "text-gray-700 hover:text-emerald-600",
-  
+  centerNavItemBase: "relative flex flex-col lg:text-xs lg:-mx-1 xl:text-sm items-center gap-1 px-3 py-2 rounded-xl transition-all duration-200 text-sm font-medium",
+  centerNavItemActive: "text-emerald-600 font-semibold bg-emerald-50/70",
+  centerNavItemInactive: "text-gray-600 hover:text-emerald-600 hover:bg-emerald-50/50",
+
   // Right section styles
   rightContainer: "flex items-center gap-3",
-  signOutButton: "hidden lg:mx-1 lg:text-xs whitespace-nowrap xl:mx-1 lg:-mr-6 xl:mr-5 lg:flex px-4 py-2 cursor-pointer rounded-full bg-amber-500 text-white text-sm items-center gap-2 shadow-sm",
-  loginButton: "px-3 py-2 cursor-pointer rounded-full border bg-white text-emerald-600 text-sm shadow-sm",
-  
+  signOutButton: "hidden lg:mx-1 lg:text-xs whitespace-nowrap xl:mx-1 lg:-mr-6 xl:mr-5 lg:flex px-4 py-2.5 cursor-pointer rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-white text-sm items-center gap-2 shadow-md hover:shadow-lg hover:from-amber-600 hover:to-orange-600 transition-all duration-200",
+  loginButton: "px-4 py-2.5 cursor-pointer rounded-xl border-2 border-emerald-200 bg-white text-emerald-600 text-sm font-medium shadow-sm hover:bg-emerald-50 hover:border-emerald-300 hover:shadow-md transition-all duration-200",
+
   // Mobile menu button
-  mobileMenuButton: "lg:hidden p-2 rounded-full bg-white shadow",
-  
+  mobileMenuButton: "lg:hidden p-2.5 rounded-xl bg-white shadow-md border border-emerald-100 hover:bg-emerald-50 transition-colors",
+
   // Mobile menu overlay
-  mobileOverlay: "fixed inset-0 z-10 lg:hidden",
-  
+  mobileOverlay: "fixed inset-0 z-10 lg:hidden bg-black/40 backdrop-blur-sm",
+
   // Mobile menu container
   mobileMenuContainer: "mt-3 lg:hidden z-20 relative",
-  mobileMenuInner: "rounded-xl bg-white shadow-md p-3 space-y-2 border",
-  
+  mobileMenuInner: "rounded-2xl bg-white shadow-xl p-4 space-y-2 border border-emerald-100",
+
   // Mobile menu items
-  mobileItemBase: "flex items-center gap-3 px-2 py-2 rounded-md",
-  mobileItemActive: "bg-emerald-50 text-emerald-600",
-  mobileItemInactive: "hover:bg-gray-50",
-  
+  mobileItemBase: "flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-200",
+  mobileItemActive: "bg-gradient-to-r from-emerald-50 to-teal-50 text-emerald-600 font-medium",
+  mobileItemInactive: "text-gray-600 hover:bg-gray-50",
+
   // Mobile auth section
-  mobileAuthContainer: "pt-2 border-t mt-2",
-  mobileSignOutButton: "w-full py-2 rounded-full border bg-amber-500 text-white font-medium",
-  mobileLoginButton: "w-full cursor-pointer py-2 rounded-full border bg-white text-emerald-600 font-medium",
-  
+  mobileAuthContainer: "pt-3 border-t border-gray-100 mt-3",
+  mobileSignOutButton: "w-full py-3 rounded-xl border bg-gradient-to-r from-amber-500 to-orange-500 text-white font-medium shadow-md",
+  mobileLoginButton: "w-full cursor-pointer py-3 rounded-xl border-2 border-emerald-200 bg-white text-emerald-600 font-medium",
+
   // Indicator (for active navigation)
-  indicator: "absolute bottom-0 left-0 h-0.5 bg-emerald-400 transition-all duration-300 ease-out rounded-full",
-  
+  indicator: "absolute bottom-0 left-0 h-0.5 bg-gradient-to-r from-emerald-400 to-teal-400 transition-all duration-300 ease-out rounded-full",
+
   // Cursor utilities
   cursorPointer: "cursor-pointer",
-  
+
   // Text colors
   textGreen700: "text-green-700",
   textGray500: "text-gray-500",
@@ -549,18 +549,18 @@ export const navbarStyles = {
   textEmerald600: "text-emerald-600",
   textEmerald400: "text-emerald-400",
   textWhite: "text-white",
-  
+
   // Background colors
   bgWhite: "bg-white",
   bgAmber500: "bg-amber-500",
   bgEmerald50: "bg-emerald-50",
   bgEmerald100: "bg-emerald-100",
   bgEmerald200: "bg-emerald-200",
-  
+
   // Border colors
   borderGray100: "border-gray-100",
   borderEmerald100: "border-emerald-100",
-  
+
   // Shadow
   shadow: "shadow",
   shadowMd: "shadow-md",
@@ -575,34 +575,34 @@ export const navbarStyles = {
 
 export const heroStyles = {
   // Container styles
-  container: "min-h-screen font-sans bg-linear-to-b from-emerald-50 to-white",
-  mainContainer: "flex items-center pt-28 justify-center px-6 py-16",
-  section: "w-full max-w-4xl",
-  
+  container: "min-h-screen font-sans bg-gradient-to-br from-emerald-50 via-white to-teal-50",
+  mainContainer: "flex items-center pt-20 justify-center px-6 py-12",
+  section: "w-full max-w-5xl",
+
   // Background decoration styles
   decorativeBg: {
     container: "relative",
-    blurBackground: "absolute -inset-8 -z-10 flex items-center justify-center",
-    blurShape: "w-full h-44 md:h-56 rounded-3xl bg-emerald-100/60 blur-3xl"
+    blurBackground: "absolute -inset-12 -z-10 flex items-center justify-center",
+    blurShape: "w-full h-64 md:h-80 rounded-3xl bg-gradient-to-br from-emerald-200/40 via-teal-200/30 to-cyan-200/40 blur-3xl animate-pulse"
   },
-  
+
   // Content container
-  contentBox: "bg-white/90 backdrop-blur-sm border border-emerald-100 rounded-3xl shadow-xl p-8 md:p-12 text-center",
-  
+  contentBox: "bg-white/90 backdrop-blur-md border border-emerald-100 rounded-3xl shadow-2xl p-10 md:p-16 text-center relative overflow-hidden",
+
   // Logo/Image styles
-  logoContainer: "mx-auto mb-4 w-24 h-24 flex items-center justify-center",
-  logo: "w-50 h-50 object-contain",
-  
+  logoContainer: "mx-auto mb-6 w-32 h-32 flex items-center justify-center bg-gradient-to-br from-emerald-100 to-teal-100 rounded-2xl shadow-lg",
+  logo: "w-24 h-24 object-contain",
+
   // Text styles
-  heading: "text-3xl md:text-4xl font-extrabold text-emerald-900 mb-2",
-  description: "text-gray-600 max-w-2xl mx-auto leading-relaxed mb-6",
-  
+  heading: "text-4xl md:text-5xl lg:text-6xl font-extrabold bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500 bg-clip-text text-transparent mb-4 leading-tight",
+  description: "text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed mb-10",
+
   // Info cards styles
   infoCards: {
-    container: "mx-auto max-w-3xl grid grid-cols-1 sm:grid-cols-3 gap-4",
-    card: "p-4 rounded-lg bg-emerald-50 border border-emerald-100 text-left",
-    cardTitle: "font-semibold text-emerald-800",
-    cardText: "text-sm text-gray-600 mt-1"
+    container: "mx-auto max-w-5xl grid grid-cols-1 sm:grid-cols-3 gap-6",
+    card: "p-6 rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 text-left shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300",
+    cardTitle: "font-bold text-lg text-emerald-800 mb-2",
+    cardText: "text-sm text-gray-600 leading-relaxed"
   }
 };
 

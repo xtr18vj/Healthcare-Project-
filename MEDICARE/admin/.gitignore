@@ -8,6 +8,10 @@ node_modules/
 dist/
 build/
 
+# Local uploaded media
+backend/uploads/
+backend/uploads/*
+
 # IDE
 .vscode/
 .idea/

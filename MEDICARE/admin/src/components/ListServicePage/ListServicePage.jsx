@@ -11,6 +11,7 @@ import {
   Plus,
 } from "lucide-react";
 import { serviceListStyles as s } from "../../assets/dummyStyles";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 
 export default function ListServicePage({ apiBase }) {
   const API_BASE = apiBase || "http://localhost:4000";
@@ -788,7 +789,7 @@ function sortSlotsForDisplay(slots = []) {
                 <div className={s.serviceImageContainer}>
                   {svc.image ? (
                     <img
-                      src={svc.image}
+                      src={resolveMediaUrl(svc.image)}
                       alt={svc.name}
                       className={s.serviceImage}
                     />
@@ -856,7 +857,7 @@ function sortSlotsForDisplay(slots = []) {
                       <div className={s.editImagePreview}>
                         {editForm?.imagePreview ? (
                           <img
-                            src={editForm.imagePreview}
+                            src={resolveMediaUrl(editForm.imagePreview)}
                             alt="preview"
                             className={s.serviceImage}
                           />
@@ -1027,7 +1028,7 @@ function sortSlotsForDisplay(slots = []) {
                               </select>
                             </div>
 
-                            <div className="flex-shrink-0">
+                            <div className="shrink-0">
                               <button
                                 onClick={() => removeSlot(slot.id)}
                                 className={s.removeSlotButton}

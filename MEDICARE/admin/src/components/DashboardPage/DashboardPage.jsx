@@ -7,8 +7,14 @@ import {
   CheckCircle,
   XCircle,
   UserRoundCheck,
+  Bell,
+  Activity,
+  TrendingUp,
+  CalendarClock,
+  ShieldAlert,
 } from "lucide-react";
 import { dashboardStyles as s } from "../../assets/dummyStyles";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 
 /* ----------------------
   Config
@@ -99,6 +105,8 @@ export default function DashboardPage() {
   // new: patient count from backend (total registered users)
   const [patientCount, setPatientCount] = useState(null);
   const [patientCountLoading, setPatientCountLoading] = useState(false);
+  const [appointmentFeed, setAppointmentFeed] = useState([]);
+  const [appointmentFeedLoading, setAppointmentFeedLoading] = useState(false);
 
   const [query, setQuery] = useState("");
   const [showAll, setShowAll] = useState(false);
@@ -140,6 +148,28 @@ export default function DashboardPage() {
       }
     }
     loadDoctors();
+    return () => {
+      mounted = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let mounted = true;
+    async function loadAppointments() {
+      setAppointmentFeedLoading(true);
+      try {
+        const res = await fetch(`${API_BASE}/api/appointments?limit=200`);
+        if (!res.ok) return;
+        const body = await res.json().catch(() => ({}));
+        const items = Array.isArray(body?.appointments) ? body.appointments : [];
+        if (mounted) setAppointmentFeed(items);
+      } catch (err) {
+        if (mounted) setAppointmentFeed([]);
+      } finally {
+        if (mounted) setAppointmentFeedLoading(false);
+      }
+    }
+    loadAppointments();
     return () => {
       mounted = false;
     };
@@ -220,6 +250,33 @@ export default function DashboardPage() {
     });
   }, [doctors, query]);
 
+  const analytics = useMemo(() => {
+    const today = new Date();
+    const todayKey = today.toISOString().split("T")[0];
+
+    const dayOffsets = Array.from({ length: 7 }).map((_, index) => {
+      const day = new Date(today);
+      day.setDate(today.getDate() - (6 - index));
+      return day.toISOString().split("T")[0];
+    });
+
+    const countsByDay = dayOffsets.map((date) => ({
+      date,
+      count: appointmentFeed.filter((item) => item.date === date).length,
+    }));
+
+    const todayAppointments = appointmentFeed.filter((item) => item.date === todayKey);
+    const alerts = appointmentFeed.filter((item) => (item.status || "").toLowerCase() === "canceled").length;
+    const confirmations = appointmentFeed.filter((item) => (item.status || "").toLowerCase() === "confirmed").length;
+
+    return {
+      todayAppointments: todayAppointments.length,
+      alerts,
+      confirmations,
+      countsByDay,
+    };
+  }, [appointmentFeed]);
+
   const INITIAL_COUNT = 8;
   const visibleDoctors = showAll
     ? filteredDoctors
@@ -282,6 +339,85 @@ export default function DashboardPage() {
             label="Canceled"
             value={totals.canceled}
           />
+        </div>
+
+        {/* Live analytics strip */}
+        <div className="mb-8 grid gap-4 xl:grid-cols-[1.15fr_0.85fr]">
+          <div className="rounded-4xl border border-emerald-100 bg-white/85 p-5 shadow-[0_18px_44px_rgba(15,118,110,0.08)] backdrop-blur-xl">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Realtime analytics</p>
+                <h2 className="mt-1 text-xl font-bold text-slate-900">Weekly appointments trend</h2>
+              </div>
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-2 text-sm font-semibold text-emerald-700">
+                <TrendingUp size={16} />
+                {appointmentFeedLoading ? "Updating..." : "Live"}
+              </div>
+            </div>
+
+            <div className="mt-6 grid grid-cols-7 gap-3 items-end">
+              {analytics.countsByDay.map((item) => {
+                const max = Math.max(1, ...analytics.countsByDay.map((entry) => entry.count));
+                const height = Math.max(18, Math.round((item.count / max) * 100));
+                const label = new Date(item.date).toLocaleDateString("en-US", { weekday: "short" });
+                return (
+                  <div key={item.date} className="flex flex-col items-center gap-2">
+                    <div className="flex h-40 w-full items-end justify-center rounded-3xl bg-slate-50 p-2">
+                      <div
+                        className="w-full max-w-9 rounded-2xl bg-linear-to-t from-emerald-500 via-teal-500 to-cyan-400 shadow-[0_12px_30px_rgba(20,184,166,0.18)] transition duration-300 ease-in-out hover:scale-[1.02]"
+                        style={{ height: `${height}%` }}
+                      />
+                    </div>
+                    <div className="text-xs font-semibold text-slate-500">{label}</div>
+                    <div className="text-sm font-bold text-slate-900">{item.count}</div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="space-y-4 rounded-4xl border border-emerald-100 bg-white/85 p-5 shadow-[0_18px_44px_rgba(15,118,110,0.08)] backdrop-blur-xl">
+            <div className="flex items-center justify-between gap-4">
+              <div>
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">Live widgets</p>
+                <h2 className="mt-1 text-xl font-bold text-slate-900">Operations snapshot</h2>
+              </div>
+              <Bell size={18} className="text-emerald-500" />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <MiniWidget
+                icon={<CalendarClock size={18} />}
+                label="Appointments today"
+                value={analytics.todayAppointments}
+                tone="emerald"
+              />
+              <MiniWidget
+                icon={<ShieldAlert size={18} />}
+                label="Alerts"
+                value={analytics.alerts}
+                tone="rose"
+              />
+            </div>
+
+            <div className="rounded-3xl bg-slate-50 p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-slate-700">
+                <Activity size={16} className="text-emerald-500" />
+                Notifications
+              </div>
+              <div className="mt-3 space-y-2">
+                {[
+                  `${analytics.confirmations} appointments confirmed`,
+                  `${totals.totalDoctors} doctors currently active`,
+                  `${patientCountLoading ? "Refreshing patient count" : `${patientCount ?? totals.totalLoginPatients} registered patients`}`,
+                ].map((item) => (
+                  <div key={item} className="rounded-2xl bg-white px-3 py-2 text-sm text-slate-600 shadow-sm">
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Search */}
@@ -354,7 +490,7 @@ export default function DashboardPage() {
                     <td className={s.tableCell + " " + s.tableCellFlex}>
                       <div className={s.verticalLine} />
                       <img
-                        src={d.image}
+                        src={resolveMediaUrl(d.image)}
                         alt={d.name}
                         className={s.doctorImage}
                       />
@@ -446,7 +582,7 @@ function MobileDoctorCard({ d }) {
       <div className={s.mobileDoctorHeader}>
         <div className="flex items-center gap-3">
           <img
-            src={d.image}
+            src={resolveMediaUrl(d.image)}
             alt={d.name}
             className={s.mobileDoctorImage}
           />
@@ -485,6 +621,24 @@ function MobileDoctorCard({ d }) {
         <div>Earned</div>
         <div className="font-semibold">₹ {d.earnings.toLocaleString()}</div>
       </div>
+    </div>
+  );
+}
+
+function MiniWidget({ icon, label, value, tone = "emerald" }) {
+  const toneClasses = {
+    emerald: "bg-emerald-50 text-emerald-700",
+    rose: "bg-rose-50 text-rose-700",
+    cyan: "bg-cyan-50 text-cyan-700",
+  };
+
+  return (
+    <div className="rounded-3xl border border-white/80 bg-white p-4 shadow-sm transition duration-300 ease-in-out hover:-translate-y-1 hover:shadow-md">
+      <div className={`inline-flex rounded-2xl p-2 ${toneClasses[tone] || toneClasses.emerald}`}>
+        {icon}
+      </div>
+      <div className="mt-3 text-xs font-semibold uppercase tracking-[0.22em] text-slate-400">{label}</div>
+      <div className="mt-2 text-2xl font-black text-slate-900">{value}</div>
     </div>
   );
 }

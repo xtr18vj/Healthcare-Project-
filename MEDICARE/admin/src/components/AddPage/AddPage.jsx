@@ -10,6 +10,7 @@ import {
   EyeClosed,
 } from "lucide-react";
 import { doctorDetailStyles as s } from "../../assets/dummyStyles";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 
 function timeStringToMinutes(t) {
   if (!t) return 0;
@@ -644,7 +645,7 @@ export default function DoctorDetailPage() {
               >
                 <div className={s.doctorCardContent}>
                   <img
-                    src={d.imageUrl || d.imagePreview}
+                    src={resolveMediaUrl(d.imageUrl || d.imagePreview)}
                     alt={d.name}
                     className={s.doctorImage}
                   />

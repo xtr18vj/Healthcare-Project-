@@ -9,6 +9,7 @@ import {
   EyeClosed,
 } from "lucide-react";
 import { doctorListStyles } from "../../assets/dummyStyles";
+import { resolveMediaUrl } from "../../utils/resolveMediaUrl";
 
 function formatDateISO(iso) {
   if (!iso || typeof iso !== "string") return iso;
@@ -313,7 +314,7 @@ export default function AnimatedDoctorListResponsive({ apiBase }) {
             <article key={id} className={doctorListStyles.article}>
               <div className={doctorListStyles.articleContent}>
                 <img
-                  src={doc.imageUrl || doc.image || ""}
+                  src={resolveMediaUrl(doc.imageUrl || doc.image || "")}
                   alt={doc.name}
                   className={doctorListStyles.doctorImage}
                 />
